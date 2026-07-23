@@ -1,0 +1,148 @@
+:root { --topbar-h: 72px; }
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000;
+  gap: 2rem;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.top-bar img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.top-bar h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  font-family: 'Archumble', sans-serif;
+  color: #ef476f;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.top-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: 10rem;
+}
+
+.top-bar nav a {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #171717;
+  text-decoration: none;
+  padding: 1rem;
+}
+
+.top-bar nav a:hover {
+  color: #ef476f;
+}
+
+/* Footer Styling */
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 4rem 2rem;
+  margin-top: 4rem;
+}
+
+.footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer .footer-logo {
+  max-width: 200px;
+  flex: 1;
+}
+
+.footer .footer-logo img {
+  max-width: 100%;
+  height: auto;
+}
+
+.footer .footer-logo p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.footer .footer-logo a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer .footer-logo a:hover {
+  color: #ef476f;
+}
+
+.footer .footer-links {
+  flex: 2;
+  display: flex;
+  gap: 3rem;
+}
+
+.footer .footer-links div {
+  flex: 1;
+}
+
+.footer .footer-links h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.footer .footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer .footer-links ul li {
+  margin: 0.5rem 0;
+}
+
+.footer .footer-links a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.footer .footer-links a:hover {
+  color: #ef476f;
+}
+
+.footer .footer-social {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.footer .footer-social .social-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.footer .footer-social .social-icon:hover {
+  transform: scale(1.1);
+}

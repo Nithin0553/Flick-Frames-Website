@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flick Frames</title>
+  <link rel="icon" type="image/png" href="Assets/logo.png" sizes="69x69">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://firestore.googleapis.com">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.emailjs.com">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    @font-face {
+      font-family: 'Archumble';
+      src: url('Assets/Archumble.otf') format('opentype');
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #ffffff;
+      color: #333;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+      gap: 2rem;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .top-bar img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    .top-bar h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      font-family: 'Archumble', sans-serif;
+      color: #ef476f;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .top-bar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-left: 10rem;
+    }
+
+    .top-bar nav a {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: #171717;
+      text-decoration: none;
+      padding: 1rem;
+    }
+
+    .top-bar nav a:hover {
+      color: #ef476f;
+    }
+
+    header {
+      background: url('Assets/coverphoto.jpg') center/cover no-repeat;
+      min-height: 300px;
+      border-radius: 30px;
+      margin: 90px 10px 0;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin: 1rem 0 0.25rem 0;
+      font-family: 'Archumble', sans-serif;
+      color: #ef476f;
+      letter-spacing: 2px;
+    }
+
+    /* SERVICES SECTION */
+    .services {
+      padding: 2em;
+      position: relative;
+      background: #fafafa;
+    }
+
+    .services h2 {
+      text-align: center;
+      margin-bottom: 1em;
+      font-size: 3rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    .service-scroll {
+      display: flex;
+      gap: 1.5em;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 2em 1em;
+    }
+
+    .service-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      width: 280px;
+      height: 260px;
+      padding: 1.5rem;
+      font-family: 'Poppins', sans-serif;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex: 0 0 auto;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .title-video { color: #0f9d58; }
+    .title-motion { color: #ba3af7; }
+    .title-poster { color: #000000; }
+    .title-vfx { color: #ffa800; }
+    .title-3d { color: #ff5c16; }
+    .title-content { color: #1790a7; }
+    .title-color { background: linear-gradient(90deg, #007aff, #5e5ce6, #af52de, #ff375f, #ff453a, #ff9f0a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; }
+    .title-sound { color: #334cff; }
+    .title-logo { color: #754dce; }
+    .title-cine { color: #53839e; }
+    .title-photo { color: #ff8e1c; }
+    .title-music { color: #ff1212; }
+    .title-marketing { color: #20d7f9; }
+
+    .service-card p {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #555;
+      margin: 0.4rem 0 1rem;
+    }
+
+    .service-card img {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .learn-more-btn {
+      background-color: #007BFF;
+      color: white;
+      position: absolute;
+      bottom: 2rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      border: none;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .learn-more-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.06);
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .scroll-arrow:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .scroll-arrow.left { left: 20px; }
+    .scroll-arrow.right { right: 20px; }
+
+    .scroll-arrow.disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .announcement-section {
+      background: #d6d6d6;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+
+    .announcement-container p {
+      font-family: 'poppins', sans-serif;
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+    }
+    /* Form Styling */
+    form#contact {
+      scroll-margin-top: 110px;
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    form#contact input,
+    form#contact textarea {
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      resize: vertical;
+      transition: border 0.3s;
+    }
+
+    form#contact input:focus,
+    form#contact textarea:focus {
+      outline: none;
+      border-color: #ef476f;
+      box-shadow: 0 0 0 2px rgba(239, 71, 111, 0.2);
+    }
+
+    form#contact button {
+      padding: 0.9rem 1.5rem;
+      background-color: #171717;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: medium;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form#contact button:hover {
+      background-color: #cdcdcd;
+    }
+    form#contact select {
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      box-shadow: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='14' height='10' viewBox='0 0 14 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23333' stroke-width='2' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 1rem;
+      transition: border 0.3s;
+    }
+
+    form#contact select:focus {
+      outline: none;
+      border-color: #ef476f;
+      box-shadow: 0 0 0 2px rgba(239, 71, 111, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .service-card {
+        width: 220px;
+        height: auto;
+      }
+    }
+    .submit-spinner {
+      border: 2px solid #fff;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .social-btn img {
+      width: 50px;  /* bigger icon size */
+      height: 50px;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="logo-title">
+    <a href="#top">
+      <img src="Assets/logo.png" alt="Logo">
+    </a>
+    <h1 onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">Flick Frames</h1>
+  </div>
+  <nav>
+    <a href="#video">Video Editing</a>
+    <a href="#motion">Motion Graphics</a>
+    <a href="#poster">Poster Design</a>
+    <a href="#vfx">VFX</a>
+    <a href="#3d">3D</a>
+    <a href="#content">Content Writing</a>
+    <a href="#color">DI</a>
+    <a href="#sound">Sound Design</a>
+    <a href="#logo">Logo</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<!-- Header -->
+<header id="top">
+  <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+    <img src="Assets/logo.png" alt="Flick Frames Logo" style="width: 200px; object-fit: contain; transform: translateY(20px);" />
+    <h1 style="font-size: 6rem; margin: 0; font-family: 'Archumble'; color: #f75e60; letter-spacing: 2px; line-height: 200px; transform: translateY(40px);">Flick Frames</h1>
+  </div>
+  <p style="margin: -10px 0 0 50px; font-size: 1.4rem; letter-spacing: 5px; color: #598088; text-align: center; font-family: 'Poppins', sans-serif;">CRAFTING STORIES FRAME BY FRAME</p>
+</header>
+
+<!-- Services Section -->
+<section class="services">
+  <h2>Our Services</h2>
+  <div class="service-scroll" id="serviceScroll">
+    <div class="service-card"><h3 class="service-title title-video">Video Editing.</h3><p>Seamless cutting, transitions, and storytelling for all types of video content.</p><a href="services/video-editing.html" class="learn-more-btn">Learn More</a><img src="Assets/video editing.png"></div>
+    <div class="service-card"><h3 class="service-title title-motion">Motion Graphics.</h3><p>Bring your brand to life with vibrant animations and motion design.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/motion graphics.png"></div>
+    <div class="service-card"><h3 class="service-title title-poster">Poster Designing.</h3><p>Impactful poster art that draws eyes and tells your story instantly.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/poster design.png"></div>
+    <div class="service-card"><h3 class="service-title title-vfx">VFX.</h3><p>Transform scenes with breathtaking visual effects and compositing.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/vfx.png"></div>
+    <div class="service-card"><h3 class="service-title title-3d">3D Modeling & Animation.</h3><p>Bring characters and environments to life in full 3D detail.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/3d modelling.png"></div>
+    <div class="service-card"><h3 class="service-title title-content">Content Writing.</h3><p>Crafting the narrative behind the frame, words that move your story forward.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/writing.png"></div>
+    <div class="service-card"><h3 class="service-title title-color">Color Grading & DI.</h3><p>Setting the mood, coloring every frame with emotion and tone.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/color.png"></div>
+    <div class="service-card"><h3 class="service-title title-sound">Sound Design.</h3><p>Immersive audio landscapes that captivate your audience, enhancing impact through every decibel.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/sound.png"></div>
+    <div class="service-card"><h3 class="service-title title-logo">Logo & Branding Design.</h3><p>Create a visual identity that sticks with your audience.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/logo design.png"></div>
+    <div class="service-card"><h3 class="service-title title-cine">Cinematography.</h3><p>Mastering the lens, capturing stories one frame at a time.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/cinematography.png"></div>
+    <div class="service-card"><h3 class="service-title title-photo">Photography</h3><p>Framing real moments and capturing stories through every click.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/photo.png"></div>
+    <div class="service-card"><h3 class="service-title title-music">Music Production.</h3><p>Soundtracks and scores tailored to elevate your story.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/music.png"></div>
+    <div class="service-card"><h3 class="service-title title-marketing">Marketing & Promotion.</h3><p>Strategies and visuals to boost your brand reach and ROI.</p><a href="#" class="learn-more-btn">Learn More</a><img src="Assets/promotion.png"></div>
+  </div>
+  <button class="scroll-arrow left" id="scrollLeft">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  </button>
+  <button class="scroll-arrow right" id="scrollRight">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  </button>
+</section>
+<div class="social-links">
+  <a href="https://www.instagram.com/flick__frames" target="_blank" rel="noopener noreferrer" class="social-btn">
+    <img src="Assets/instagram-icon.png" alt="Instagram">
+  </a>
+  <a href="https://www.youtube.com/@flickframes" target="_blank" rel="noopener noreferrer" class="social-btn">
+    <img src="Assets/youtube-icon.png" alt="YouTube">
+  </a>
+</div>
+
+<!-- Announcement Section -->
+<section class="announcement-section">
+  <div class="announcement-container">
+    <h2>Announcements.</h2>
+    <p><strong>New Project Launch!</strong> We’re excited to announce our latest short film collaboration "Beyond Shadows" — premiering this weekend. Stay tuned on our social channels for the trailer drop!</p>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio-container">
+  <h2>PORTFOLIO</h2>
+</section>
+<form id="contact">
+  <h2>Book a Service</h2>
+  <input type="text" id="name" placeholder="Your Name" required>
+  <input type="email" id="email" placeholder="Your Email" required>
+  <input type="tel" id="phone" placeholder="Phone Number" required>
+  <select id="service" required>
+    <option value="" disabled selected>Select a service</option>
+    <option value="Video Editing">Video Editing</option>
+    <option value="Motion Graphics">Motion Graphics</option>
+    <option value="Poster Designing">Poster Designing</option>
+    <option value="VFX">VFX</option>
+    <option value="3D Modeling & Animation">3D Modeling & Animation</option>
+    <option value="Content Writing">Content Writing</option>
+    <option value="Color Grading & DI">Color Grading & DI</option>
+    <option value="Sound Design">Sound Design</option>
+    <option value="Logo & Branding Design">Logo & Branding Design</option>
+    <option value="Cinematography">Cinematography</option>
+    <option value="Photography">Photography</option>
+    <option value="Music Production">Music Production</option>
+    <option value="Marketing & Promotion">Marketing & Promotion</option>
+  </select>
+  <textarea id="description" placeholder="Description"></textarea>
+  <button type="submit">Submit Booking</button>
+</form>
+<div id="footer"></div>
+
+<script>
+  const scrollContainer = document.getElementById("serviceScroll");
+  const cards = scrollContainer.querySelectorAll(".service-card");
+  const leftArrow = document.getElementById("scrollLeft");
+  const rightArrow = document.getElementById("scrollRight");
+
+  function getCardScrollWidth() {
+    const card = cards[0];
+    const style = window.getComputedStyle(card);
+    const marginRight = parseFloat(style.marginRight) || 0;
+    return card.offsetWidth + marginRight;
+  }
+
+  function scrollServices(direction) {
+    const cardWidth = getCardScrollWidth();
+    scrollContainer.scrollBy({
+      left: cardWidth * direction,
+      behavior: 'smooth'
+    });
+  }
+
+  function updateArrowVisibility() {
+    const scrollLeft = scrollContainer.scrollLeft;
+    const scrollWidth = scrollContainer.scrollWidth;
+    const clientWidth = scrollContainer.clientWidth;
+
+    leftArrow.classList.toggle('disabled', scrollLeft <= 10);
+    rightArrow.classList.toggle('disabled', scrollLeft + clientWidth >= scrollWidth - 10);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    scrollContainer.addEventListener("scroll", updateArrowVisibility);
+    leftArrow.addEventListener("click", () => scrollServices(-1));
+    rightArrow.addEventListener("click", () => scrollServices(1));
+    updateArrowVisibility();
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("HVYoN3X9KlPy-GJdD"); // Replace with your EmailJS user ID
+  })();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCGv_XeTafPwx97EOZkALpcBvSNnaD4Da0",
+    authDomain: "flick-frames-5373e.firebaseapp.com",
+    projectId: "flick-frames-5373e",
+    storageBucket: "flick-frames-5373e.appspot.com",
+    messagingSenderId: "1074616908925",
+    appId: "1:1074616908925:web:c2fedd3e5942c769d0c514",
+    measurementId: "G-QKXENCK9ES"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const form = document.getElementById("contact");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  const withTimeout = (p, ms) =>
+    Promise.race([
+      p,
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))
+    ]);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const service = document.getElementById("service").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (!name || !email || !phone || !service) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    // Save old text & add spinner
+    const oldText = submitBtn.textContent;
+    submitBtn.innerHTML = `Submitting <span class="submit-spinner"></span>`;
+    submitBtn.disabled = true;
+
+    try {
+      // 1) Save to Firestore
+      await addDoc(collection(db, "user"), {
+        name, email, phone, service, description,
+        submittedAt: serverTimestamp()
+      });
+
+      // 2) Immediate user feedback
+      alert("Booking submitted! We’ll reach out soon.");
+      form.reset();
+
+      // 3) Send email in background (max 4s)
+      withTimeout(
+        emailjs.send("service_jwxanec", "template_d6xlfga", {
+          from_name: name,
+          from_email: email,
+          phone: phone,
+          service_needed: service,
+          message: description
+        }),
+        4000
+      ).catch(err => console.warn("Email send deferred/failed:", err));
+
+    } catch (err) {
+      console.error("Submit failed:", err);
+      alert("Failed to submit booking. Please try again.");
+    } finally {
+      // Restore button
+      submitBtn.innerHTML = oldText;
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+<script>
+  // Function to load the footer HTML dynamically
+  function loadFooter() {
+    fetch('footer.html')  // Adjust the path if necessary
+      .then(response => response.text())
+      .then(data => document.getElementById('footer').innerHTML = data)
+      .catch(error => console.error('Error loading the footer:', error));
+  }
+
+  // Load the footer when the page is loaded
+  document.addEventListener('DOMContentLoaded', loadFooter);
+</script>
+
+</body>
+</html>

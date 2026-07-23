@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flick Frames</title>
+  <link rel="icon" type="image/png" href="Assets/logo.png" sizes="69x69">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://firestore.googleapis.com">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.emailjs.com">
+  <style>
+    @font-face {
+      font-family: 'Archumble';
+      src: url('Assets/Archumble.otf') format('opentype');
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+    gap: 2rem;
+  }
+
+  .logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .top-bar img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    cursor: pointer;
+  }
+
+  .top-bar h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-family: 'Archumble', sans-serif;
+    color: #ef476f;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .top-bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-left: 10rem;
+  }
+
+  .top-bar nav a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #171717;
+    text-decoration: none;
+    padding: 1rem;
+  }
+
+  .top-bar nav a:hover {
+    color: #ef476f;
+  }
+
+
+</style>
+
+
+
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="logo-title">
+    <a href="#top">
+      <img src="/Assets/logo.png" alt="Logo">
+    </a>
+    <h1 onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">Flick Frames</h1>
+  </div>
+  <nav>
+    <a href="#video">Video Editing</a>
+    <a href="#motion">Motion Graphics</a>
+    <a href="#poster">Poster Design</a>
+    <a href="#vfx">VFX</a>
+    <a href="#3d">3D</a>
+    <a href="#content">Content Writing</a>
+    <a href="#color">DI</a>
+    <a href="#sound">Sound Design</a>
+    <a href="#logo">Logo</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>

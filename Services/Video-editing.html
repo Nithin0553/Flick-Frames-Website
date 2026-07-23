@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Editing - Flick Frames</title>
+  <link rel="icon" type="image/png" href="Assets/logo.png" sizes="69x69">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    @font-face {
+      font-family: 'Archumble';
+      src: url('../Assets/Archumble.otf') format('opentype');
+      font-display: swap;
+    }
+    main {
+      max-width: none;
+      width: 50%;
+      margin: 0;
+      padding: 7rem 8.5rem 3rem; /* space for fixed top bar */
+      text-align: left !important;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* Page padding */
+    h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    /* Tools strip */
+    /* Tools strip */
+    .tools { margin: 1.5rem 0 0; }
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;          /* wraps on small screens */
+      gap: 32px 48px;           /* row x column gap */
+      align-items: flex-start;
+      justify-content: flex-start; /* align left */
+    }
+    .tool {
+      width: 110px;             /* each tile width */
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    .tool-img-wrap {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+    }
+    .tool img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      transition: transform .25s ease, filter .25s ease;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.08));
+    }
+    .tool:hover img { transform: translateY(-3px); filter: none; }
+
+    .tool-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      font-weight: normal;
+      color: #4a4a4a;
+
+    }
+
+    /* ====== CARDS MARQUEE ====== */
+    .cards-section-title { margin-top: 2rem; }
+
+    /* Wrapper: full‑bleed look, hidden overflow */
+    .cards-scroll-wrapper {
+      overflow: hidden;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding: 3rem 10rem 5rem 5rem;  /* keep your spacing */
+      position: relative;
+    }
+
+    .cards-track {
+      display: flex;
+      gap: 1.5rem;
+      will-change: transform;
+    }
+    /* Square cards */
+    .expand-card {
+      flex: 0 0 250px;      /* width */
+      aspect-ratio: 1 / 1;  /* square */
+      height: auto;
+      background: #f4f4f4;
+      border-radius: 20px;
+      padding: 1rem;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .expand-card:hover { transform: translateY(-5px); }
+    .expand-card h4 { margin: 0; font-size: 1.1rem; }
+
+    /* ---- Cover image + readable title ---- */
+    .expand-card {
+      position: relative;
+      overflow: hidden;
+      color: #fff;                 /* title readable on images */
+      cursor: pointer;             /* show it's clickable */
+      --cover-url: url('../Assets/covers/default.jpg'); /* per-card override */
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.08) 40%),
+        var(--cover-url) center/cover no-repeat;
+    }
+
+    /* keep title on top */
+    .expand-card h4 {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      margin: 0;
+      font-size: 1.05rem;
+      z-index: 2;
+      text-shadow: 0 1px 2px rgba(0,0,0,.5);
+    }
+
+    /* keep + visible above everything */
+    .plus-btn { z-index: 3; }
+
+    /* ---- White cursor "shine" that follows the mouse ---- */
+    .expand-card::after {
+      content: "";
+      position: absolute;
+      inset: 0%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 100px at var(--mx, 50%) var(--my, 50%),
+        rgba(255,255,255,0.35),
+        rgba(255,255,255,0) 60%
+      );
+      mix-blend-mode: overlay;   /* gives a bright white gleam */
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .expand-card:hover::after { opacity: 1; }
+
+    /* Slight zoom on image when hovering */
+    .expand-card:hover { transform: translateY(-5px) scale(1.02); }
+
+    /* Plus button (opens modal) */
+    .plus-btn {
+      position: absolute;
+      bottom: 15px; right: 15px;
+      font-size: 1.4rem;
+      background: #fff;
+      border-radius: 50%;
+      border: 1px solid #ccc;
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* ====== MODAL + BLUR ====== */
+    .page-root {
+      transition: filter 360ms ease, opacity 360ms ease;
+    }
+    .modal-open .page-root {
+      filter: blur(6px);
+      opacity: 0.98;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.28);
+      backdrop-filter: blur(2px);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 360ms ease;
+      z-index: 2000;
+    }
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(520px, 92vw);
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      padding: 1.25rem 1.25rem 1.5rem;
+      transform: translateY(10px) scale(0.98);
+      opacity: 0;
+      transition: transform 360ms ease, opacity 360ms ease;
+      position: relative;
+    }
+    .modal-overlay.show .modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-title { margin: 0 2.25rem 0.5rem 0; font-size: 1.25rem; font-weight: 700; }
+    .modal-body { margin: 0.25rem 0 0; color: #333; line-height: 1.55; font-size: 0.98rem; }
+
+    .modal-close {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 30px;
+    }
+    .modal-close:hover { background: #f5f5f5; }
+  </style>
+</head>
+<body>
+<div class="page-root"><!-- START blur wrapper -->
+  <!-- Top Bar -->
+  <div id="topbar-root"></div>
+  <!-- Main Section -->
+  <main>
+    <h2>Video Editing</h2>
+    <p>At Flick Frames, we transform raw footage into captivating visual stories. Our video editing services ensure smooth transitions, seamless cuts, and emotionally engaging scenes tailored for social media, film, and branding.</p>
+
+    <h3>Tools We Use:</h3>
+    <section class="tools">
+      <div class="tools-grid">
+        <a class="tool" href="https://www.adobe.com/products/premiere.html" target="_blank" rel="noopener noreferrer" aria-label="Premiere Pro">
+          <div class="tool-img-wrap">
+            <img src="../Assets/tools/premiere.svg" alt="Premiere Pro" loading="lazy"
+                 onerror="this.onerror=null;this.src='../Assets/tools/premiere.png'">
+          </div>
+          <div class="tool-label">Premiere Pro</div>
+        </a>
+
+        <a class="tool" href="https://www.apple.com/final-cut-pro/" target="_blank" rel="noopener noreferrer" aria-label="Final Cut Pro">
+          <div class="tool-img-wrap">
+            <img src="../Assets/tools/finalcutpro.svg" alt="Final Cut Pro" loading="lazy"
+                 onerror="this.onerror=null;this.src='../Assets/tools/finalcutpro.png'">
+          </div>
+          <div class="tool-label">Final Cut Pro</div>
+        </a>
+
+        <a class="tool" href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener noreferrer" aria-label="DaVinci Resolve">
+          <div class="tool-img-wrap">
+            <img src="../Assets/tools/davinciresolve.svg" alt="DaVinci Resolve" loading="lazy"
+                 onerror="this.onerror=null;this.src='../Assets/tools/davinciresolve.png'">
+          </div>
+          <div class="tool-label">DaVinci Resolve</div>
+        </a>
+
+        <a class="tool" href="https://www.adobe.com/products/aftereffects.html" target="_blank" rel="noopener noreferrer" aria-label="After Effects">
+          <div class="tool-img-wrap">
+            <img src="../Assets/tools/aftereffects.svg" alt="After Effects" loading="lazy"
+                 onerror="this.onerror=null;this.src='../Assets/tools/aftereffects.png'">
+          </div>
+          <div class="tool-label">After Effects</div>
+        </a>
+      </div>
+    </section>
+
+    <h3>Description:</h3>
+    <p>We begin with a consultation to understand your vision and audience. Our team crafts a storyline, applies advanced editing techniques, syncs audio, color grades, and delivers a polished final cut optimized for your platform.</p>
+
+    <!-- Scrollable Cards Section (continuous marquee) -->
+    <h3 class="cards-section-title">What we edit:</h3>
+    <div class="cards-scroll-wrapper" id="cardsWrapper">
+      <div class="cards-track" id="cardsTrack">
+        <!-- 1 -->
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/Socialmediaedits.png')"
+             data-href="https://www.instagram.com/reel/DNN6CvpxhOs/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">
+          <h4>Social Media Edits</h4>
+          <button class="plus-btn"
+                  data-title="Social Media Edits"
+                  data-desc="Short-form, hook-first edits for Reels/Shorts/TikTok. Fast pacing, beat-matched cuts, on-screen captions, and platform-perfect aspect ratios.">+</button>
+        </div>
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/Prewedding.jpeg')"
+             data-href="https://www.instagram.com/reel/DNN6CvpxhOs/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">
+          <h4>Pre-Wedding/<br>Birthday Edits</h4>
+          <button class="plus-btn"
+                  data-title="Pre-Wedding/Birthday Edits"
+                  data-desc="Short-form, hook-first edits for Reels/Shorts/TikTok. Fast pacing, beat-matched cuts, on-screen captions, and platform-perfect aspect ratios.">+</button>
+        </div>
+        <!-- 2 -->
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/Corporatevideos.png')"
+             data-href="https://drive.google.com/file/d/16gY1M16PI-rN58QWZBTteg4twGFRltRI/view?usp=drive_link">
+          <h4>Corporate Videos</h4>
+          <button class="plus-btn"
+                  data-title="Corporate Videos"
+                  data-desc="Structured edits for brand stories, explainers, and training. Clean cuts, branded lower-thirds, subtle motion graphics, and clear call-to-action.">+</button>
+        </div>
+
+        <!-- 3 -->
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/Filmedits.png')"
+             data-href="https://youtu.be/eByVaZjS0s4?si=2S1SXntXnewxAUg6">
+          <h4>Film/Short Film Edits</h4>
+          <button class="plus-btn"
+                  data-title="Film/Short Film Edits"
+                  data-desc="Professional edits for films and short films with cinematic storytelling, smooth pacing, dialogue sync, advanced sound design, and color grading that enhances the narrative mood.">+</button>
+        </div>
+
+        <!-- 4 -->
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/Filmtrailers.png')"
+             data-href="https://youtu.be/lYyfCsTOry8?si=DLKT3DXe_eK2WlOv">
+          <h4>Film Trailers</h4>
+          <button class="plus-btn"
+                  data-title="Film Trailers"
+                  data-desc="Hook-driven teasers and trailers with dynamic pacing, impactful title cards, and dramatic audio swells for maximum hype.">+</button>
+        </div>
+
+        <!-- 5 -->
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/Musicvideos.png')"
+             data-href="https://youtu.be/VN4CXIfPxHg?si=tYdj1z7pxthY1liu">
+          <h4>Music Videos</h4>
+          <button class="plus-btn"
+                  data-title="Music Videos"
+                  data-desc="Rhythmic, stylized edits that sync tightly with the track. Performance cuts, narrative threads, and tasteful effects for visual impact.">+</button>
+        </div>
+
+        <!-- 6 -->
+        <div class="expand-card"
+             style="--cover-url: url('../Assets/podcast.jpg')"
+             data-href="https://drive.google.com/file/d/14civeMxEac0DOMHZwOab04mG9hBq48fd/view?usp=drive_link">
+          <h4>Podcast Edits</h4>
+          <button class="plus-btn"
+                  data-title="Podcast Edits"
+                  data-desc="Edits tailored for podcasts and interviews with clear audio sync, noise reduction, balanced levels, smooth transitions, branded graphics, captions, and pacing that keeps conversations engaging and professional.">+</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</div><!-- END blur wrapper -->
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <h3 id="modalTitle" class="modal-title">Title</h3>
+    <p id="modalBody" class="modal-body">Description text goes here.</p>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  fetch('/topbar.html')
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById('topbar-root').innerHTML = html;
+      const bar = document.querySelector('.top-bar');
+      const setPad = () =>
+        document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
+      setPad();
+      new ResizeObserver(setPad).observe(bar);
+    })
+    .catch(err => console.error('Topbar load failed:', err));
+</script>
+<script>
+  // ====== CONTINUOUS MARQUEE (no jerk) ======
+  document.addEventListener("DOMContentLoaded", () => {
+    const wrapper = document.getElementById("cardsWrapper");
+    const track = document.getElementById("cardsTrack");
+    if (!wrapper || !track) return;
+
+    // Duplicate children once for seamless loop
+    const originals = Array.from(track.children);
+    originals.forEach(node => track.appendChild(node.cloneNode(true)));
+
+    // Speeds (px per second)
+    const NORMAL_SPEED = 60;  // tweak
+    const HOVER_SPEED  = 15;  // slower on hover
+    let speed = NORMAL_SPEED;
+
+    // Position & width tracking
+    let x = 0;
+    let halfWidth = 0;
+
+    function measure() {
+      halfWidth = track.scrollWidth / 2; // because we duplicated once
+    }
+    measure();
+
+    // Re-measure on resize/content changes
+    window.addEventListener("resize", measure);
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(track);
+
+    // RAF ticker
+    let last;
+    function tick(t) {
+      if (last == null) last = t;
+      const dt = (t - last) / 1000;
+      last = t;
+
+      // Pause if modal is open
+      const modalOn = !!window.__modalOpen;
+      const currentSpeed = modalOn ? 0 : speed;
+
+      x -= currentSpeed * dt;
+      if (x <= -halfWidth) x += halfWidth; // wrap seamlessly
+
+      track.style.transform = `translateX(${x}px)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Slow on hover
+    wrapper.addEventListener("mouseenter", () => { if (!window.__modalOpen) speed = HOVER_SPEED; });
+    wrapper.addEventListener("mouseleave", () => { if (!window.__modalOpen) speed = NORMAL_SPEED; });
+  });
+
+  // ====== MODAL OPEN/CLOSE + BLUR ======
+  window.__modalOpen = false;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("modalOverlay");
+    const titleEl = document.getElementById("modalTitle");
+    const bodyEl  = document.getElementById("modalBody");
+    const closeEl = document.getElementById("modalClose");
+
+    function openModal(title, desc) {
+      titleEl.textContent = title || "Details";
+      bodyEl.textContent  = desc || "";
+      document.body.classList.add("modal-open");
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden", "false");
+      window.__modalOpen = true;
+      // lock background scroll
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      closeEl.focus();
+    }
+
+    function closeModal() {
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      window.__modalOpen = false;
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    // Open from any plus button
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".plus-btn");
+      if (!btn) return;
+      const t = btn.getAttribute("data-title");
+      const d = btn.getAttribute("data-desc");
+      openModal(t, d);
+    });
+
+    // Close on ×
+    closeEl.addEventListener("click", closeModal);
+
+    // Close when clicking outside the card
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    // Close with ESC
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("show")) closeModal();
+    });
+  });
+</script>
+<script>
+  // Card click -> open link; ignore clicks on the plus button
+  document.addEventListener('click', (e) => {
+    const plus = e.target.closest('.plus-btn');
+    if (plus) return; // modal handles this
+
+    const card = e.target.closest('.expand-card');
+    if (!card) return;
+
+    const href = card.getAttribute('data-href');
+    if (href) window.open(href, '_blank', 'noopener');
+  });
+
+  // White cursor shine: update CSS vars relative to each card
+  document.querySelectorAll('.expand-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left; // position inside card
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+    });
+</script>
+</body>
+</html>

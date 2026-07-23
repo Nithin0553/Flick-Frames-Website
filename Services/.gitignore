@@ -1,0 +1,22 @@
+# IntelliJ project files
+.idea/
+*.iml
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Build or dependency folders (if added later)
+node_modules/
+dist/
+build/
+
+# Environment files
+.env
+
+# Large media files
+*.mp4
+*.mov
+*.avi
+*.wav
+*.zip
